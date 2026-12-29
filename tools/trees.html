@@ -1,0 +1,19 @@
+<body><script type=module>
+import * as T from 'three';import {Tree} from '@dgreenheck/ez-tree';
+// Daraxtlarni bir marta yasab, faylga chiqarish (tools/trees.mjs chaqiradi)
+const K={chinor:{p:'Ash Medium',s:11,h:10.5,lv:2,o(o){o.leaves.count=17;o.leaves.size=5.2;o.leaves.start=.05;o.branch.children[0]=11;o.branch.children[1]=5;}},
+terak:{p:'Aspen Medium',s:3,h:12.5,lv:2,o(o){o.leaves.count=14;o.leaves.size=4.4;o.branch.children[0]=13;o.branch.children[1]=4;}},
+zarang:{p:'Oak Medium',s:8,h:8.5,lv:2,o(o){o.leaves.count=18;o.leaves.size=5.4;o.branch.children[0]=10;o.branch.children[1]=5;}}};
+const b64=a=>{const u=new Uint8Array(a.buffer);let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const R=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});R.setSize(512,512);document.body.append(R.domElement);
+const out={};
+const img=async(t,w)=>{for(let i=0;i<200&&!(t.image&&t.image.width);i++)await new Promise(r=>setTimeout(r,50));const c=document.createElement('canvas');c.width=c.height=w;c.getContext('2d').drawImage(t.image,0,0,w,w);return c};
+for(const[n,k]of Object.entries(K)){const t=new Tree();t.loadPreset(k.p);t.options.seed=k.s;t.options.branch.levels=k.lv;for(const i in t.options.branch.sections){t.options.branch.sections[i]=[7,5,3,2][i];t.options.branch.segments[i]=[7,4,3,3][i]}k.o(t.options);t.generate();
+ t.updateMatrixWorld(true);const ms=[];t.traverse(o=>{if(o.isMesh&&o.geometry.index?.count)ms.push(o)});const bb=new T.Box3().setFromObject(t),sc=k.h/bb.max.y;const g=[];
+ for(const m of ms){const p=m.geometry.attributes.position,nr=m.geometry.attributes.normal,uv=m.geometry.attributes.uv,q=new Int16Array(p.count*3),nn=new Int8Array(p.count*3),uu=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){q[i*3]=p.getX(i)*sc*1000;q[i*3+1]=p.getY(i)*sc*1000;q[i*3+2]=p.getZ(i)*sc*1000;nn[i*3]=nr.getX(i)*127;nn[i*3+1]=nr.getY(i)*127;nn[i*3+2]=nr.getZ(i)*127;uu[i*2]=uv.getX(i);uu[i*2+1]=uv.getY(i)}
+  g.push({leaf:!!m.material.alphaTest,n:p.count,t:m.geometry.index.count/3,pos:b64(q),nor:b64(nn),uv:b64(uu),idx:b64(new Uint16Array(m.geometry.index.array)),fy:m.material.map?.flipY})
+  if(m.material.map){const c=await img(m.material.map,m.material.alphaTest?512:256);out[n+(m.material.alphaTest?'_leaf.png':'_bark.jpg')]=m.material.alphaTest?c.toDataURL():c.toDataURL('image/jpeg',.85)}
+  m.material=new T.MeshBasicMaterial({map:m.material.map,color:m.material.alphaTest?'#fff':'#998',alphaTest:m.material.alphaTest?.4:0,side:2});m.material.map&&(m.material.map.needsUpdate=true)}
+ out[n+'.json']={h:k.h,r:Math.max(-bb.min.x,bb.max.x,-bb.min.z,bb.max.z)*sc,g};
+ const s=new T.Scene();s.add(t);const e=k.h/sc/2,c=new T.OrthographicCamera(-e,e,e,-e,.1,900);c.position.set(0,e,400);R.setClearColor(0,0);R.render(s,c);out[n+'_imp.png']=R.domElement.toDataURL();console.warn(n,g.map(x=>x.leaf+':'+x.t+' n'+x.n).join(),sc.toFixed(3),out[n+'.json'].r)}
+window.OUT=out;document.title='done'</script>

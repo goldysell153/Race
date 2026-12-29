@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Toshkent poygasi</title>
+<meta name="description" content="Toshkent ko'chalarida 3D avtopoyga: nitro, drift, tungi va kunduzgi shahar.">
+<meta name="claude:search" content="Toshkent poygasi: 3D avtopoyga o'yini, nitro, drift, Tashkent City Park, tungi va kunduzgi shahar">
+<meta name="theme-color" content="#05090d">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Poyga sahnasi"></canvas>
+<div id="load"><div class="lt">Toshkent<br>poygasi</div><div class="bar"><i id="lb"></i></div><p id="lm">Shahar yuklanmoqda</p></div>
+
+<main id="menu" hidden>
+  <header><h1 id="title"></h1><p id="note"></p></header>
+  <section id="pick" aria-label="Mashina tanlash">
+    <button class="ar" id="prev" aria-label="Oldingi mashina">‹</button>
+    <div id="card"><h2 id="cn"></h2><p id="ca"></p><dl id="st"></dl></div>
+    <button class="ar" id="next" aria-label="Keyingi mashina">›</button>
+  </section>
+  <footer>
+    <div id="modes" role="group" aria-label="Kun vaqti"></div>
+    <button id="go" class="big">Poygaga</button>
+  </footer>
+  <button id="snd" class="ic" aria-label="Ovoz"></button>
+</main>
+
+<div id="hud" hidden>
+  <div id="pos"><b id="pn">1</b><span id="pt">/6</span></div>
+  <div id="lap"></div>
+  <div id="time"></div>
+  <svg id="map" viewBox="0 0 100 100" aria-hidden="true"><path id="mp"/><g id="md"></g></svg>
+  <div id="spd"><b id="sv">0</b><span>km/soat</span></div>
+  <div id="nit" aria-label="Nitro"><i id="nb"></i><em>NITRO</em></div>
+  <div id="msg" aria-live="polite"></div>
+  <button id="pz" class="ic" aria-label="Pauza">II</button>
+  <div id="pads" hidden><button data-k="l" aria-label="Chapga">‹</button><button data-k="r" aria-label="O'ngga">›</button><button data-k="d" aria-label="Drift">Drift</button><button data-k="n" aria-label="Nitro">Nitro</button></div>
+</div>
+<div id="cnt" aria-live="assertive"></div>
+
+<div id="over" hidden><div class="board">
+  <h2 id="ot"></h2><p id="os"></p><ol id="ol"></ol>
+  <div id="sh"><label for="nm">Ismingiz (lotin harflarida)</label><input id="nm" maxlength="12" autocomplete="off" placeholder="Ism"><div class="row"><a id="tg" class="btn" target="_blank" rel="noopener">Telegramda chaqirish</a><button id="cp" class="btn">Havolani nusxalash</button></div></div>
+  <div class="row"><button id="again" class="big"></button><button id="home" class="btn">Garaj</button></div>
+</div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
